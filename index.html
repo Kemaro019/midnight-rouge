@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight Rouge — Download the Beta</title>
+<meta name="description" content="Midnight Rouge is a fantasy RPG among floating crystal isles. Download the free beta for Android and Windows PC.">
+<meta property="og:title" content="Midnight Rouge — Download the Beta">
+<meta property="og:description" content="A fantasy RPG among floating crystal isles. Free beta for Android and Windows PC.">
+<meta property="og:image" content="assets/title.webp">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root {
+    --night: #07061a;
+    --night-2: #0f0d2e;
+    --panel: rgba(20, 17, 58, 0.72);
+    --line: rgba(140, 150, 255, 0.22);
+    --ice: #bfe3ff;
+    --text: #e9e8ff;
+    --muted: #a7a5d6;
+    --rouge: #ff3f8e;
+    --rouge-2: #d81b6a;
+    --blue: #4d7dff;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--night) url("assets/space_bg.webp") center top / cover fixed;
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(7,6,26,.35), rgba(7,6,26,.92) 60%, var(--night));
+  }
+  a { color: var(--ice); }
+  .wrap { width: min(1100px, 92vw); margin: 0 auto; }
+
+  /* Hero */
+  .hero { position: relative; min-height: min(92vh, 820px); display: grid; place-items: end center; overflow: hidden; }
+  .hero-art {
+    position: absolute; inset: 0;
+    background: url("assets/title.webp") center top / cover no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 76%);
+            mask-image: linear-gradient(180deg, #000 42%, transparent 76%);
+    image-rendering: pixelated;
+  }
+  .hero-content { position: relative; text-align: center; padding: 0 0 56px; }
+  .logo { width: min(620px, 88vw); height: auto; display: block; margin: 0 auto 6px; filter: drop-shadow(0 6px 30px rgba(77,125,255,.45)); }
+  .tag { font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--ice); margin: 0 0 26px; text-shadow: 0 2px 12px #000; }
+  .beta { display: inline-block; font-size: .72rem; letter-spacing: .14em; font-weight: 700; text-transform: uppercase;
+          color: #fff; background: var(--rouge-2); padding: 3px 10px; border-radius: 99px; vertical-align: middle; margin-left: 6px; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 26px; border-radius: 99px; text-decoration: none; font-weight: 700; font-size: 1.02rem;
+    color: #fff; border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease, background .15s;
+  }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-rouge { background: linear-gradient(180deg, var(--rouge), var(--rouge-2)); box-shadow: 0 8px 28px rgba(255,63,142,.35); }
+  .btn-blue { background: linear-gradient(180deg, #5d8bff, #3157d8); box-shadow: 0 8px 28px rgba(77,125,255,.35); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; }
+  .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin: 0 0 8px; color: #fff; letter-spacing: .01em; }
+  .lede { color: var(--muted); margin: 0 0 32px; max-width: 60ch; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .card-head { display: flex; align-items: center; gap: 14px; }
+  .plat-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+  .plat-icon svg { width: 28px; height: 28px; }
+  .plat-android { background: rgba(255,63,142,.16); color: var(--rouge); }
+  .plat-pc { background: rgba(77,125,255,.18); color: #8fb0ff; }
+  .card h3 { margin: 0; font-size: 1.3rem; color: #fff; }
+  .meta { color: var(--muted); font-size: .92rem; margin: 2px 0 0; }
+  .card ol { margin: 0; padding-left: 20px; color: var(--text); font-size: .95rem; }
+  .card ol li { margin: 4px 0; }
+  .card .btn { align-self: flex-start; margin-top: auto; }
+  .note { font-size: .85rem; color: var(--muted); }
+
+  .about { display: grid; grid-template-columns: 1.2fr .8fr; gap: 36px; align-items: center; }
+  .about p { color: var(--text); }
+  .pals { display: flex; gap: 22px; justify-content: center; align-items: flex-end; }
+  .pals img { width: 96px; height: auto; image-rendering: pixelated; filter: drop-shadow(0 6px 14px rgba(0,0,0,.6)); animation: bob 3.2s ease-in-out infinite; }
+  .pals img + img { animation-delay: -1.6s; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+
+  .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
+  .faq summary { cursor: pointer; font-weight: 650; color: #fff; }
+  .faq details p { margin: 10px 0 0; color: var(--muted); }
+
+  footer { padding: 36px 0 48px; color: var(--muted); font-size: .88rem; text-align: center; border-top: 1px solid var(--line); }
+
+  @media (max-width: 760px) {
+    .about { grid-template-columns: 1fr; }
+    .hero-content { padding-bottom: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .pals img { animation: none; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-art" role="img" aria-label="Midnight Rouge key art: heroes before a crystal castle among floating isles"></div>
+  <div class="hero-content wrap">
+    <h1 style="margin:0"><img class="logo" src="assets/logo.png" alt="Midnight Rouge" width="2172" height="724"></h1>
+    <p class="tag">A fantasy RPG among the floating crystal isles. <span class="beta">Beta</span></p>
+    <div class="cta-row">
+      <a class="btn btn-rouge" href="#download" data-dl="android">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 10-.66-.38l-1.86 3.22A11.4 11.4 0 0012 8.1c-1.77 0-3.43.38-4.92 1.04L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+        Get it for Android
+      </a>
+      <a class="btn btn-blue" href="#download" data-dl="pc">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.1L21 21v-8.5h-9.5v7.1zm0-15.2v7.1H21V3l-9.5 1.4z"/></svg>
+        Get it for Windows
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="download">
+    <div class="wrap">
+      <h2>Download the beta</h2>
+      <p class="lede">Midnight Rouge is free to play while it's in beta. Pick your platform below. The files are large, so a Wi-Fi connection is best.</p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-head">
+            <div class="plat-icon plat-android"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 10-.66-.38l-1.86 3.22A11.4 11.4 0 0012 8.1c-1.77 0-3.43.38-4.92 1.04L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg></div>
+            <div>
+              <h3>Android</h3>
+              <p class="meta" id="meta-android">APK · checking…</p>
+            </div>
+          </div>
+          <ol>
+            <li>Download the APK on your phone.</li>
+            <li>Open it. If Android asks, allow your browser to <em>install unknown apps</em>.</li>
+            <li>Tap <strong>Install</strong>, then launch Midnight Rouge.</li>
+          </ol>
+          <a class="btn btn-rouge" id="btn-android" href="/download/android" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+            Download APK
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="plat-icon plat-pc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.1L21 21v-8.5h-9.5v7.1zm0-15.2v7.1H21V3l-9.5 1.4z"/></svg></div>
+            <div>
+              <h3>Windows PC</h3>
+              <p class="meta" id="meta-pc">ZIP · checking…</p>
+            </div>
+          </div>
+          <ol>
+            <li>Download and extract the ZIP (right-click → <strong>Extract All</strong>).</li>
+            <li>Run <strong>MidnightRouge-setup.exe</strong> to install, or the <strong>portable</strong> .exe to play without installing.</li>
+            <li>If Windows SmartScreen appears, click <strong>More info → Run anyway</strong>.</li>
+          </ol>
+          <a class="btn btn-blue" id="btn-pc" href="/download/pc" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+            Download for Windows
+          </a>
+        </article>
+      </div>
+      <p class="note" style="margin-top:18px">Downloads are hosted on GitHub. If one stops partway, start it again and your browser can usually pick up where it left off.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap about">
+      <div>
+        <h2>Beyond the midnight sky</h2>
+        <p>Crystal spires rise over a sea of drifting islands, and something stirs inside the castle at their heart. Gather a party, befriend strange and adorable creatures, and fight your way across a world lit by starlight.</p>
+        <p class="note">This is a beta. Expect rough edges, and expect your feedback to shape what comes next.</p>
+      </div>
+      <div class="pals">
+        <img src="assets/mushroom.gif" alt="A mushroom creature" width="96">
+        <img src="assets/fairy.gif" alt="A fairy companion" width="96">
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details>
+        <summary>Is it free?</summary>
+        <p>Yes. The beta is free to download and play.</p>
+      </details>
+      <details>
+        <summary>Why does my phone or PC warn me about the file?</summary>
+        <p>The game is distributed directly rather than through an app store, and isn't code-signed yet. Android asks for permission to install apps from your browser, and Windows SmartScreen shows a caution screen for new apps. Both are expected for a beta like this.</p>
+      </details>
+      <details>
+        <summary>Will my progress carry over to future versions?</summary>
+        <p>It's a beta, so saves may be reset between versions. Install new versions over the old one to keep your progress whenever possible.</p>
+      </details>
+      <details>
+        <summary>Which systems does it run on?</summary>
+        <p>Android phones and tablets, and 64-bit Windows 10 or 11.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Midnight Rouge. All rights reserved.</div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  function fmtSize(bytes) {
+    if (bytes >= 1073741824) return (bytes / 1073741824).toFixed(2) + ' GB';
+    return Math.round(bytes / 1048576) + ' MB';
+  }
+  function fmtDate(iso) {
+    return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+
+  var REPO = 'Kemaro019/midnight-rouge';
+  var RELEASES = 'https://github.com/' + REPO + '/releases/latest';
+  var PLATFORMS = [
+    { id: 'android', kind: 'APK', match: /\.apk$/i },
+    { id: 'pc', kind: 'ZIP', match: /\.(zip|exe)$/i }
+  ];
+  PLATFORMS.forEach(function (p) { document.getElementById('btn-' + p.id).href = RELEASES; });
+
+  fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (rel) {
+      var version = (rel.tag_name || '').replace(/^v/i, '');
+      PLATFORMS.forEach(function (p) {
+        var asset = (rel.assets || []).filter(function (a) { return p.match.test(a.name); })[0];
+        var meta = document.getElementById('meta-' + p.id);
+        var btn = document.getElementById('btn-' + p.id);
+        if (!asset) {
+          meta.textContent = 'Coming soon';
+          btn.setAttribute('aria-disabled', 'true');
+          return;
+        }
+        btn.href = asset.browser_download_url;
+        meta.textContent = [version ? 'v' + version : null, p.kind, fmtSize(asset.size), 'Updated ' + fmtDate(asset.updated_at)]
+          .filter(Boolean).join(' · ');
+      });
+    })
+    .catch(function () {
+      PLATFORMS.forEach(function (p) {
+        document.getElementById('meta-' + p.id).textContent = p.kind + ' · see the releases page';
+      });
+    });
+
+  var ua = navigator.userAgent;
+  var hint = /Android/i.test(ua) ? 'android' : (/Windows/i.test(ua) ? 'pc' : null);
+  if (hint) {
+    var heroBtn = document.querySelector('.cta-row [data-dl="' + hint + '"]');
+    if (heroBtn) heroBtn.parentNode.insertBefore(heroBtn, heroBtn.parentNode.firstChild);
+  }
+</script>
+</body>
+</html>
